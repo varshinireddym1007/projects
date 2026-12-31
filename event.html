@@ -3,75 +3,108 @@
 <html>
 <head>
     <title>Student Registration Form</title>
+
     <style>
         body {
-            font-family: Arial;
-            background: #eaf2f8;
+            font-family: Arial, sans-serif;
+            background-color: #e6f2ff;
         }
 
         .container {
-            width: 350px;
-            margin: 50px auto;
+            width: 400px;
+            margin: 40px auto;
             padding: 25px;
-            background: white;
+            background-color: white;
             border-radius: 10px;
+            box-shadow: 0 0 10px gray;
         }
 
         h2 {
             text-align: center;
-            color: #245a81;
+            color: #0066cc;
         }
 
-        input, select, button {
+        label {
+            display: block;
+            margin-top: 12px;
+            font-weight: bold;
+        }
+
+        input, select, textarea {
             width: 100%;
-            padding: 10px;
-            margin: 8px 0;
+            padding: 9px;
+            margin-top: 5px;
+            border: 1px solid #ccc;
+            border-radius: 5px;
             box-sizing: border-box;
         }
 
+        .gender input {
+            width: auto;
+        }
+
         button {
-            background: #245a81;
+            padding: 10px 20px;
+            margin-top: 20px;
+            background-color: #0066cc;
             color: white;
             border: none;
+            border-radius: 5px;
             cursor: pointer;
+        }
+
+        button:hover {
+            background-color: #004c99;
+        }
+
+        .reset {
+            background-color: gray;
         }
     </style>
 </head>
+
 <body>
 
 <div class="container">
-    <h2>Student Registration</h2>
 
-    <form onsubmit="registerStudent(event)">
-        <input type="text" placeholder="Student Name" required>
+    <h2>Student Registration Form</h2>
 
-        <input type="email" placeholder="Email Address" required>
+    <form>
 
-        <input type="tel" placeholder="Phone Number" required>
+        <label>Student Name:</label>
+        <input type="text" name="name">
 
-        <input type="date" required>
+   
 
-        <select required>
-            <option value="">Select Gender</option>
-            <option>Male</option>
-            <option>Female</option>
-            <option>Other</option>
+        <label>Phone Number:</label>
+        <input type="text" name="phone">
+
+        <label>Date of Birth:</label>
+        <input type="date" name="dob">
+
+        <label>Gender:</label>
+        <div class="gender">
+            <input type="radio" name="gender" value="Male"> Male
+            <input type="radio" name="gender" value="Female"> Female
+        </div>
+
+        <label>Course:</label>
+        <select name="course">
+            <option>BCA</option>
+            <option>BBA</option>
+            <option>B.Tech</option>
+            <option>MCA</option>
         </select>
 
-        <input type="text" placeholder="Course Name" required>
-
-        <textarea placeholder="Address"></textarea>
+        <label>Address:</label>
+        <textarea name="address" rows="3"></textarea>
 
         <button type="submit">Register</button>
-    </form>
-</div>
+        <button type="reset" class="reset">Clear</button>
 
-<script>
-function registerStudent(event) {
-    event.preventDefault();
-    alert("Student Registration Successful!");
-}
-</script>
+    </form>
+
+</div>
 
 </body>
 </html>
